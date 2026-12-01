@@ -1,120 +1,41 @@
-```html
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Courses</title>
-</head>
-<body>
+@extends('layouts.app')
 
-<h1>Courses</h1>
+@section('title', 'Courses')
 
-@if(session('success'))
-    <p>{{ session('success') }}</p>
-@endif
+@section('content')
+    <h1>Courses</h1>
+    <p><a href="{{ route('courses.create') }}">Create Course</a></p>
 
-<a href="/course/create">
-    Create Course
-</a>
-
-<br><br>
-
-<table border="1" cellpadding="10">
-
-    <thead>
-        <tr>
-            <th>ID</th>
-            <th>Name</th>
-            <th>Description</th>
-            <th>Duration</th>
-            <th>Fee</th>
-            <th>Difficulty</th>
-            <th>Active</th>
-            <th>Actions</th>
-        </tr>
-    </thead>
-
-    <tbody>
-
-        @forelse($courses as $course)
-
-            <tr>
-
-                <td>{{ $course->id }}</td>
-
-                <td>{{ $course->name }}</td>
-
-                <td>{{ $course->description }}</td>
-
-                <td>{{ $course->duration }} weeks</td>
-
-                <td>{{ $course->fee }}</td>
-
-                <td>{{ $course->difficulty }}</td>
-
-                <td>
-                    @if($course->is_active)
-                        Yes
-                    @else
-                        No
-                    @endif
-                </td>
-
-                <td>
-
-                    <a href="/courses/{{ $course->id }}">
-                        View
-                    </a>
-
-                    |
-
-                    <a href="/courses/{{ $course->id }}/edit">
-                        Edit
-                    </a>
-
-                    |
-
-                    <form
-                        action="/courses/{{ $course->id }}"
-                        method="POST"
-                        style="display:inline"
-                    >
-
-                        @csrf
-                        @method('DELETE')
-
-                        <button
-                            type="submit"
-                            onclick="return confirm('Are you sure you want to delete this course?')"
-                        >
-                            Delete
-                        </button>
-
-                    </form>
-
-                </td>
-
-            </tr>
-
-        @empty
-
-            <tr>
-                <td colspan="8">
-                    No courses found.
-                </td>
-            </tr>
-
-        @endforelse
-
-    </tbody>
-
-</table>
-
-<br>
-
-<a href="/course/create">
-    Create Another Course
-</a>
-
-</body>
-</html>
-```
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">Name</th>
+                    <th scope="col">Duration</th>
+                    <th scope="col">Fee</th>
+                    <th scope="col">Difficulty</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @forelse ($courses as $course)
+                    <tr>
+                        <td>{{ $course->name }}</td>
+                        <td>{{ $course->duration }} {{ $course->duration === 1 ? 'week' : 'weeks' }}</td>
+                        <td>{{ $course->formatted_fee }}</td>
+                        <td>{{ $course->difficulty }}</td>
+                        <td>{{ $course->is_active ? 'Active' : 'Inactive' }}</td>
+                        <td>
+                            <a href="{{ route('courses.show', $course) }}">View</a>
+                            <a href="{{ route('courses.edit', $course) }}">Edit</a>
+                            @include('partials.delete-form', ['action' => route('courses.destroy', $course), 'confirmation' => 'Delete this course?', 'label' => 'Delete course ' . $course->name])
+                        </td>
+                    </tr>
+                @empty
+                    <tr><td colspan="6">No courses found.</td></tr>
+                @endforelse
+            </tbody>
+        </table>
+    </div>
+@endsection

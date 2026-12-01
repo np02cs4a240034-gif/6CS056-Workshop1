@@ -1,90 +1,39 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Courses</title>
-</head>
-<body>
+@extends('layouts.app')
 
-<h1>Courses</h1>
+@section('title', 'Students')
 
-@if(session('success'))
-    <p>{{ session('success') }}</p>
-@endif
+@section('content')
+    <h1>Students</h1>
+    <p><a href="{{ route('students.create') }}">Create Student</a></p>
 
-<a href="/course/create">
-    Create Course
-</a>
-
-<br><br>
-
-<table border="1" cellpadding="10">
-
-    <thead>
-        <tr>
-            <th>ID</th>
-            <th>Name</th>
-            <th>Description</th>
-            <th>Duration</th>
-            <th>Fee</th>
-            <th>Difficulty</th>
-            <th>Active</th>
-            <th>Actions</th>
-        </tr>
-    </thead>
-
-    <tbody>
-
-        @forelse($courses as $course)
-
-            <tr>
-
-                <td>{{ $course->id }}</td>
-
-                <td>{{ $course->name }}</td>
-
-                <td>{{ $course->description }}</td>
-
-                <td>{{ $course->duration }} weeks</td>
-
-                <td>{{ $course->fee }}</td>
-
-                <td>{{ $course->difficulty }}</td>
-
-                <td>
-                    @if($course->is_active)
-                        Yes
-                    @else
-                        No
-                    @endif
-                </td>
-
-                <td>
-                    <a href="/courses/{{ $course->id }}">
-                        View
-                    </a>
-                </td>
-
-            </tr>
-
-        @empty
-
-            <tr>
-                <td colspan="8">
-                    No courses found.
-                </td>
-            </tr>
-
-        @endforelse
-
-    </tbody>
-
-</table>
-
-<br>
-
-<a href="/course/create">
-    Create Another Course
-</a>
-
-</body>
-</html>
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">ID</th>
+                    <th scope="col">Name</th>
+                    <th scope="col">Email</th>
+                    <th scope="col">Phone</th>
+                    <th scope="col">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @forelse ($students as $student)
+                    <tr>
+                        <td>{{ $student->id }}</td>
+                        <td>{{ $student->name }}</td>
+                        <td>{{ $student->email }}</td>
+                        <td>{{ $student->phone }}</td>
+                        <td>
+                            <a href="{{ route('students.show', $student) }}">View</a>
+                            <a href="{{ route('students.edit', $student) }}">Edit</a>
+                            @include('partials.delete-form', ['action' => route('students.destroy', $student), 'confirmation' => 'Delete this student?', 'label' => 'Delete student ' . $student->name])
+                        </td>
+                    </tr>
+                @empty
+                    <tr><td colspan="5">No students found.</td></tr>
+                @endforelse
+            </tbody>
+        </table>
+    </div>
+@endsection
