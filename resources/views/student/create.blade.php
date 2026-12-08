@@ -4,6 +4,8 @@
 
 @section('content')
 
+<x-navbar />
+
 <h1>Create Student</h1>
 
 @include('partials.errors')

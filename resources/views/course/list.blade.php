@@ -5,6 +5,7 @@
     <title>Courses</title>
 </head>
 <body>
+    <x-navbar />
 
 <h1>Courses</h1>
 

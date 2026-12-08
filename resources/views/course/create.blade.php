@@ -6,6 +6,7 @@
     <title>Add Course</title>
 </head>
 <body>
+    <x-navbar />
     <h1>Add New Course</h1>
 
     @if ($errors->any())

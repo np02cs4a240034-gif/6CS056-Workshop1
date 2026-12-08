@@ -6,15 +6,19 @@ use App\Http\Requests\StoreCourseRequest;
 use App\Http\Requests\UpdateCourseRequest;
 use App\Models\Course;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\View\View;
 
 class CourseController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
-        $courses = Course::latest()->get();
+        $courses = $request->user()->role === 'admin'
+            ? Course::latest()->get()
+            : $request->user()->courses()->latest()->get();
 
-       return view('course.index', compact('courses'));
+        return view('course.index', compact('courses'));
     }
 
     public function create(): View
@@ -24,15 +28,24 @@ class CourseController extends Controller
 
     public function store(StoreCourseRequest $request): RedirectResponse
     {
-        Course::create($request->validated());
+        $request->user()->courses()->create($request->validated());
 
         return redirect()
             ->route('courses.index')
             ->with('success', 'Course created successfully.');
     }
 
+    public function show(Course $course): View
+    {
+        Gate::authorize('manage-course', $course);
+
+        return view('course.detail', compact('course'));
+    }
+
     public function edit(Course $course): View
     {
+        Gate::authorize('manage-course', $course);
+
         return view('course.edit', compact('course'));
     }
 
@@ -40,6 +53,8 @@ class CourseController extends Controller
         UpdateCourseRequest $request,
         Course $course
     ): RedirectResponse {
+        Gate::authorize('manage-course', $course);
+
         $course->update($request->validated());
 
         return redirect()
@@ -49,6 +64,8 @@ class CourseController extends Controller
 
     public function destroy(Course $course): RedirectResponse
     {
+        Gate::authorize('manage-course', $course);
+
         $course->delete();
 
         return redirect()

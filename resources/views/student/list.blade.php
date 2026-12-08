@@ -4,6 +4,8 @@
 
 @section('content')
 
+<x-navbar />
+
 <h1>Students</h1>
 
 <p>

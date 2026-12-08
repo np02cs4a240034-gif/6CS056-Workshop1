@@ -6,6 +6,7 @@
     <title>Courses</title>
 </head>
 <body>
+    <x-navbar />
     <h1>Courses</h1>
 
     @if (session('success'))
@@ -19,6 +20,7 @@
     @forelse ($courses as $course)
         <div>
             <h2>{{ $course->name }}</h2>
+            <a href="{{ route('courses.show', $course) }}">View</a>
 
             <p>{{ $course->description }}</p>
             <p>Duration: {{ $course->duration }} hours</p>
