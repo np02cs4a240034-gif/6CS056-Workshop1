@@ -17,9 +17,18 @@
         <x-navigation />
 
         <div class="main-content">
-
             <header class="topbar">
-                Task Management System
+                <div>
+                    <span class="topbar-kicker">Workspace</span>
+                    <strong>Task Management</strong>
+                </div>
+                @auth
+                    @if(auth()->user()->isAdmin())
+                        <span class="role-badge role-badge-admin">Administrator</span>
+                    @else
+                        <span class="role-badge">Member</span>
+                    @endif
+                @endauth
             </header>
 
             <main class="content">
