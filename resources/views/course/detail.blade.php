@@ -4,6 +4,7 @@
     <title>Course Details</title>
 </head>
 <body>
+    <x-navbar />
 
 <h1>Course Details</h1>
 
