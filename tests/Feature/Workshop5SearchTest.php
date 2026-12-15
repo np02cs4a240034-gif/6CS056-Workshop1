@@ -119,3 +119,16 @@ it('rejects unauthenticated requests to search endpoints', function () {
     $this->getJson(route('courses.search'))->assertUnauthorized();
     $this->getJson(route('students.data'))->assertUnauthorized();
 });
+
+it('redirects authenticated visitors away from login without looping', function () {
+    $user = User::factory()->create();
+
+    $this->actingAs($user)
+        ->get('/')
+        ->assertRedirect(route('courses.index'));
+
+    $this->followingRedirects()
+        ->get(route('login'))
+        ->assertOk()
+        ->assertSee('Course directory');
+});

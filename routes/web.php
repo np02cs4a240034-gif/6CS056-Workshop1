@@ -6,7 +6,9 @@ use App\Http\Controllers\StudentController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return redirect()->route('login');
+    return auth()->check()
+        ? redirect()->route('courses.index')
+        : redirect()->route('login');
 });
 
 Route::middleware('guest')->group(function () {
