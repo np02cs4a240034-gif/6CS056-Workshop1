@@ -4,67 +4,50 @@
 
 @section('content')
 
-<x-navbar />
+    <section class="page-heading">
+        <div>
+            <p class="eyebrow">Community directory</p>
+            <h1>Add a student</h1>
+            <p class="page-intro">Welcome a new learner to the institute.</p>
+        </div>
+    </section>
 
-<h1>Create Student</h1>
+    @include('partials.errors')
 
-@include('partials.errors')
+    <section class="panel form-panel">
+        <form action="{{ route('students.store') }}" method="POST" class="form-grid">
+            @csrf
 
-<form action="{{ route('students.store') }}" method="POST">
+            <div class="form-field">
+                <label for="name">Name</label>
+                <input id="name" type="text" name="name" value="{{ old('name') }}" required>
+            </div>
 
-    @csrf
+            <div class="form-field">
+                <label for="email">Email</label>
+                <input id="email" type="email" name="email" value="{{ old('email') }}" required>
+            </div>
 
-    <p>
-        <label>Name:</label><br>
-        <input
-            type="text"
-            name="name"
-            value="{{ old('name') }}"
-        >
-    </p>
+            <div class="form-field">
+                <label for="phone">Phone</label>
+                <input id="phone" type="text" name="phone" value="{{ old('phone') }}" required>
+            </div>
 
-    <p>
-        <label>Email:</label><br>
-        <input
-            type="email"
-            name="email"
-            value="{{ old('email') }}"
-        >
-    </p>
+            <div class="form-field">
+                <label for="address">Address</label>
+                <textarea id="address" name="address" rows="3">{{ old('address') }}</textarea>
+            </div>
 
-    <p>
-        <label>Phone:</label><br>
-        <input
-            type="text"
-            name="phone"
-            value="{{ old('phone') }}"
-        >
-    </p>
+            <div class="form-field">
+                <label for="date_of_birth">Date of birth</label>
+                <input id="date_of_birth" type="date" name="date_of_birth" value="{{ old('date_of_birth') }}">
+            </div>
 
-    <p>
-        <label>Address:</label><br>
-        <textarea name="address">{{ old('address') }}</textarea>
-    </p>
-
-    <p>
-        <label>Date of Birth:</label><br>
-        <input
-            type="date"
-            name="date_of_birth"
-            value="{{ old('date_of_birth') }}"
-        >
-    </p>
-
-    <button type="submit">
-        Create Student
-    </button>
-
-</form>
-
-<br>
-
-<a href="{{ route('students.index') }}">
-    Back to Students
-</a>
+            <div class="form-actions">
+                <button class="button button--primary" type="submit">Create student</button>
+                <a class="button button--secondary" href="{{ route('students.index') }}">Cancel</a>
+            </div>
+        </form>
+    </section>
 
 @endsection

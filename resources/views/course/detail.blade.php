@@ -1,72 +1,44 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Course Details</title>
-</head>
-<body>
-    <x-navbar />
+@extends('layouts.app')
 
-<h1>Course Details</h1>
+@section('title', $course->name)
 
-@if(session('success'))
-    <p>{{ session('success') }}</p>
-@endif
+@section('content')
+    <section class="page-heading">
+        <div>
+            <p class="eyebrow">Course overview</p>
+            <h1>{{ $course->name }}</h1>
+            <p class="page-intro">{{ $course->description }}</p>
+        </div>
+        <a class="button button--primary" href="{{ route('courses.edit', $course) }}">Edit course</a>
+    </section>
 
-<p>
-    <strong>ID:</strong>
-    {{ $course->id }}
-</p>
-
-<p>
-    <strong>Name:</strong>
-    {{ $course->name }}
-</p>
-
-<p>
-    <strong>Description:</strong>
-    {{ $course->description }}
-</p>
-
-<p>
-    <strong>Duration:</strong>
-    {{ $course->duration }} weeks
-</p>
-
-<p>
-    <strong>Fee:</strong>
-    {{ $course->fee }}
-</p>
-
-<p>
-    <strong>Difficulty:</strong>
-    {{ $course->difficulty }}
-</p>
-
-<p>
-    <strong>Active:</strong>
-
-    @if($course->is_active)
-        Yes
-    @else
-        No
-    @endif
-</p>
-
-<p>
-    <strong>Created At:</strong>
-    {{ $course->created_at }}
-</p>
-
-<p>
-    <strong>Updated At:</strong>
-    {{ $course->updated_at }}
-</p>
-
-<br>
-
-<a href="/courses">
-    Back to Courses
-</a>
-
-</body>
-</html>
+    <section class="panel detail-panel">
+        <dl class="detail-grid">
+            <div>
+                <dt>Duration</dt>
+                <dd>{{ $course->duration }} hours</dd>
+            </div>
+            <div>
+                <dt>Fee</dt>
+                <dd>Rs. {{ number_format((float) $course->fee, 2) }}</dd>
+            </div>
+            <div>
+                <dt>Difficulty</dt>
+                <dd>{{ $course->difficulty }}</dd>
+            </div>
+            <div>
+                <dt>Status</dt>
+                <dd>{{ $course->is_active ? 'Active' : 'Inactive' }}</dd>
+            </div>
+            <div>
+                <dt>Created</dt>
+                <dd>{{ $course->created_at->format('d M Y') }}</dd>
+            </div>
+            <div>
+                <dt>Last updated</dt>
+                <dd>{{ $course->updated_at->format('d M Y') }}</dd>
+            </div>
+        </dl>
+        <a class="text-link" href="{{ route('courses.index') }}">Back to courses</a>
+    </section>
+@endsection

@@ -4,68 +4,56 @@
 
 @section('content')
 
-<x-navbar />
+    <section class="page-heading">
+        <div>
+            <p class="eyebrow">Community directory</p>
+            <h1>Edit student</h1>
+            <p class="page-intro">Update the details for {{ $student->name }}.</p>
+        </div>
+    </section>
 
-<h1>Edit Student</h1>
+    @include('partials.errors')
 
-@include('partials.errors')
+    <section class="panel form-panel">
+        <form action="{{ route('students.update', $student) }}" method="POST" class="form-grid">
+            @csrf
+            @method('PUT')
 
-<form action="{{ route('students.update', $student) }}" method="POST">
+            <div class="form-field">
+                <label for="name">Name</label>
+                <input id="name" type="text" name="name" value="{{ old('name', $student->name) }}" required>
+            </div>
 
-    @csrf
-    @method('PUT')
+            <div class="form-field">
+                <label for="email">Email</label>
+                <input id="email" type="email" name="email" value="{{ old('email', $student->email) }}" required>
+            </div>
 
-    <p>
-        <label>Name:</label><br>
-        <input
-            type="text"
-            name="name"
-            value="{{ old('name', $student->name) }}"
-        >
-    </p>
+            <div class="form-field">
+                <label for="phone">Phone</label>
+                <input id="phone" type="text" name="phone" value="{{ old('phone', $student->phone) }}" required>
+            </div>
 
-    <p>
-        <label>Email:</label><br>
-        <input
-            type="email"
-            name="email"
-            value="{{ old('email', $student->email) }}"
-        >
-    </p>
+            <div class="form-field">
+                <label for="address">Address</label>
+                <textarea id="address" name="address" rows="3">{{ old('address', $student->address) }}</textarea>
+            </div>
 
-    <p>
-        <label>Phone:</label><br>
-        <input
-            type="text"
-            name="phone"
-            value="{{ old('phone', $student->phone) }}"
-        >
-    </p>
+            <div class="form-field">
+                <label for="date_of_birth">Date of birth</label>
+                <input
+                    id="date_of_birth"
+                    type="date"
+                    name="date_of_birth"
+                    value="{{ old('date_of_birth', $student->date_of_birth?->format('Y-m-d')) }}"
+                >
+            </div>
 
-    <p>
-        <label>Address:</label><br>
-        <textarea name="address">{{ old('address', $student->address) }}</textarea>
-    </p>
-
-    <p>
-        <label>Date of Birth:</label><br>
-        <input
-            type="date"
-            name="date_of_birth"
-            value="{{ old('date_of_birth', $student->date_of_birth?->format('Y-m-d')) }}"
-        >
-    </p>
-
-    <button type="submit">
-        Update Student
-    </button>
-
-</form>
-
-<br>
-
-<a href="{{ route('students.index') }}">
-    Back to Students
-</a>
+            <div class="form-actions">
+                <button class="button button--primary" type="submit">Save changes</button>
+                <a class="button button--secondary" href="{{ route('students.index') }}">Cancel</a>
+            </div>
+        </form>
+    </section>
 
 @endsection

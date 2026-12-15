@@ -7,21 +7,29 @@
 
     @include('partials.errors')
 
-    <form action="{{ route('register') }}" method="POST">
+    <form class="panel form-panel form-grid" action="{{ route('register') }}" method="POST">
         @csrf
 
-        <label for="name">Name</label>
-        <input id="name" type="text" name="name" value="{{ old('name') }}" required>
+        <div class="form-field">
+            <label for="name">Name</label>
+            <input id="name" type="text" name="name" value="{{ old('name') }}" required>
+        </div>
 
-        <label for="email">Email</label>
-        <input id="email" type="email" name="email" value="{{ old('email') }}" required>
+        <div class="form-field">
+            <label for="email">Email</label>
+            <input id="email" type="email" name="email" value="{{ old('email') }}" required>
+        </div>
 
-        <label for="password">Password</label>
-        <input id="password" type="password" name="password" required>
+        <div class="form-field">
+            <label for="password">Password</label>
+            <input id="password" type="password" name="password" required>
+        </div>
 
-        <label for="password_confirmation">Password Confirmation</label>
-        <input id="password_confirmation" type="password" name="password_confirmation" required>
+        <div class="form-field">
+            <label for="password_confirmation">Password confirmation</label>
+            <input id="password_confirmation" type="password" name="password_confirmation" required>
+        </div>
 
-        <button type="submit">Register</button>
+        <button class="button button--primary" type="submit">Create account</button>
     </form>
 @endsection

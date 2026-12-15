@@ -3,100 +3,195 @@
 @section('title', 'Students')
 
 @section('content')
+    <section class="page-heading">
+        <div>
+            <p class="eyebrow">Community directory</p>
+            <h1>Students</h1>
+            <p class="page-intro">Find people in your learning community.</p>
+        </div>
+        <a class="button button--primary" href="{{ route('students.create') }}">
+            <span aria-hidden="true">+</span> Add a student
+        </a>
+    </section>
 
-<x-navbar />
+    <section class="panel">
+        <div class="toolbar">
+            <div>
+                <h2 class="panel-title">Student directory</h2>
+                <p class="panel-caption">Search by name, email, or phone number.</p>
+            </div>
+            <div class="search-field">
+                <label for="student-search">Search students</label>
+                <input
+                    type="search"
+                    id="student-search"
+                    placeholder="Search the directory"
+                    autocomplete="off"
+                    data-data-url="{{ route('students.data') }}"
+                    data-student-base-url="{{ url('/students') }}"
+                >
+            </div>
+        </div>
 
-<h1>Students</h1>
+        <p id="student-request-status" class="request-status" role="status">Loading students...</p>
 
-<p>
-    <a href="{{ route('students.create') }}">Add Student</a>
-</p>
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th scope="col">ID</th>
+                        <th scope="col">Student</th>
+                        <th scope="col">Email</th>
+                        <th scope="col">Phone</th>
+                        <th scope="col"><span class="visually-hidden">Actions</span></th>
+                    </tr>
+                </thead>
+                <tbody id="student-table-body"></tbody>
+            </table>
+        </div>
 
-@if(session('success')) <p>{{ session('success') }}</p>
-@endif
+        <div class="pagination" id="student-pagination">
+            <button class="button button--secondary" type="button" id="student-previous" disabled>
+                Previous
+            </button>
+            <span class="page-indicator" id="student-page" aria-live="polite">Page 1</span>
+            <button class="button button--secondary" type="button" id="student-next" disabled>
+                Next
+            </button>
+        </div>
+    </section>
+@endsection
 
-@if($students->isEmpty())
+@section('scripts')
+    <script>
+        const studentSearchInput = document.querySelector('#student-search');
+        const studentTableBody = document.querySelector('#student-table-body');
+        const studentRequestStatus = document.querySelector('#student-request-status');
+        const studentPreviousButton = document.querySelector('#student-previous');
+        const studentNextButton = document.querySelector('#student-next');
+        let currentStudentPage = 1;
+        let lastStudentPage = 1;
+        let studentController = null;
+        let studentSearchTimeout;
 
-```
-<p>No students found.</p>
-```
+        async function loadStudents(page = 1) {
+            studentController?.abort();
+            const controller = new AbortController();
+            studentController = controller;
+            studentRequestStatus.textContent = 'Loading students...';
+            studentRequestStatus.setAttribute('role', 'status');
+            studentRequestStatus.hidden = false;
 
-@else
+            const url = new URL(studentSearchInput.dataset.dataUrl, window.location.origin);
+            url.search = new URLSearchParams({
+                search: studentSearchInput.value.trim(),
+                page: String(page),
+            }).toString();
 
-```
-<table border="1" cellpadding="8">
-    <thead>
-        <tr>
-            <th>ID</th>
-            <th>Name</th>
-            <th>Email</th>
-            <th>Phone</th>
-            <th>Address</th>
-            <th>Date of Birth</th>
-            <th>Actions</th>
-        </tr>
-    </thead>
+            try {
+                const response = await fetch(url, { signal: controller.signal });
 
-    <tbody>
+                if (!response.ok) {
+                    throw new Error(`Student request failed with status ${response.status}.`);
+                }
 
-        @foreach($students as $student)
+                const data = await response.json();
+                studentTableBody.replaceChildren(...renderStudents(data));
+                studentRequestStatus.hidden = true;
+                currentStudentPage = data.current_page;
+                lastStudentPage = data.last_page;
+                updateStudentPagination(currentStudentPage, lastStudentPage);
+            } catch (error) {
+                if (error.name === 'AbortError') {
+                    return;
+                }
 
-            <tr>
-                <td>{{ $student->id }}</td>
+                studentRequestStatus.setAttribute('role', 'alert');
+                studentRequestStatus.textContent = 'Students could not be loaded. Please try again.';
+                studentRequestStatus.hidden = false;
+            } finally {
+                if (studentController === controller) {
+                    studentController = null;
+                }
+            }
+        }
 
-                <td>{{ $student->name }}</td>
+        function renderStudents(data) {
+            if (data.students.length === 0) {
+                const emptyRow = document.createElement('tr');
+                const emptyCell = document.createElement('td');
+                emptyCell.className = 'empty-state';
+                emptyCell.colSpan = 5;
+                emptyCell.textContent = 'No students found.';
+                emptyRow.append(emptyCell);
+                return [emptyRow];
+            }
 
-                <td>{{ $student->email }}</td>
+            return data.students.map((student) => {
+                const row = document.createElement('tr');
+                const idCell = document.createElement('td');
+                idCell.className = 'table-id';
+                idCell.textContent = student.id;
+                row.append(idCell);
 
-                <td>{{ $student->phone }}</td>
+                const nameCell = document.createElement('td');
+                nameCell.className = 'table-primary';
+                nameCell.textContent = student.name;
+                row.append(nameCell);
 
-                <td>{{ $student->address }}</td>
+                const emailCell = document.createElement('td');
+                emailCell.textContent = student.email;
+                row.append(emailCell);
 
-                <td>
-                    {{ $student->date_of_birth?->format('d M Y') }}
-                </td>
+                const phoneCell = document.createElement('td');
+                phoneCell.textContent = student.phone;
+                row.append(phoneCell);
 
-                <td>
+                const actionsCell = document.createElement('td');
+                const actions = document.createElement('div');
+                actions.className = 'table-actions';
+                const studentUrl = `${studentSearchInput.dataset.studentBaseUrl}/${encodeURIComponent(student.id)}`;
+                actions.append(
+                    createStudentLink(studentUrl, 'View'),
+                    createStudentLink(`${studentUrl}/edit`, 'Edit'),
+                );
+                actionsCell.append(actions);
+                row.append(actionsCell);
+                return row;
+            });
+        }
 
-                    <a href="{{ route('students.show', $student) }}">
-                        View
-                    </a>
+        function createStudentLink(href, label) {
+            const link = document.createElement('a');
+            link.className = 'text-link';
+            link.href = href;
+            link.textContent = label;
+            return link;
+        }
 
-                    |
+        function updateStudentPagination(currentPage, lastPage) {
+            studentPreviousButton.disabled = currentPage === 1;
+            studentNextButton.disabled = currentPage === lastPage;
+            document.querySelector('#student-page').textContent = `Page ${currentPage} of ${lastPage}`;
+        }
 
-                    <a href="{{ route('students.edit', $student) }}">
-                        Edit
-                    </a>
+        document.addEventListener('DOMContentLoaded', () => loadStudents(1));
 
-                    |
+        studentNextButton.addEventListener('click', () => {
+            if (currentStudentPage < lastStudentPage) {
+                loadStudents(currentStudentPage + 1);
+            }
+        });
 
-                    <form
-                        action="{{ route('students.destroy', $student) }}"
-                        method="POST"
-                        style="display: inline;"
-                    >
+        studentPreviousButton.addEventListener('click', () => {
+            if (currentStudentPage > 1) {
+                loadStudents(currentStudentPage - 1);
+            }
+        });
 
-                        @csrf
-                        @method('DELETE')
-
-                        <button
-                            type="submit"
-                            onclick="return confirm('Are you sure you want to delete this student?')"
-                        >
-                            Delete
-                        </button>
-
-                    </form>
-
-                </td>
-            </tr>
-
-        @endforeach
-
-    </tbody>
-</table>
-```
-
-@endif
-
+        studentSearchInput.addEventListener('input', () => {
+            clearTimeout(studentSearchTimeout);
+            studentSearchTimeout = setTimeout(() => loadStudents(1), 300);
+        });
+    </script>
 @endsection
