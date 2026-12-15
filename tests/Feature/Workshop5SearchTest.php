@@ -115,6 +115,20 @@ it('returns an empty first page when no students match', function () {
         ]);
 });
 
+it('deletes a student and redirects back to the directory', function () {
+    $student = Student::create([
+        'name' => 'Student To Delete',
+        'email' => 'delete-me@example.test',
+        'phone' => '555-0123',
+    ]);
+
+    $this->actingAs(User::factory()->create())
+        ->delete(route('students.destroy', $student))
+        ->assertRedirect(route('students.index'));
+
+    $this->assertDatabaseMissing('students', ['id' => $student->id]);
+});
+
 it('rejects unauthenticated requests to search endpoints', function () {
     $this->getJson(route('courses.search'))->assertUnauthorized();
     $this->getJson(route('students.data'))->assertUnauthorized();

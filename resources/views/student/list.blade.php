@@ -154,6 +154,7 @@
                 actions.append(
                     createStudentLink(studentUrl, 'View'),
                     createStudentLink(`${studentUrl}/edit`, 'Edit'),
+                    createStudentDeleteForm(studentUrl),
                 );
                 actionsCell.append(actions);
                 row.append(actionsCell);
@@ -167,6 +168,27 @@
             link.href = href;
             link.textContent = label;
             return link;
+        }
+
+        function createStudentDeleteForm(action) {
+            const form = document.createElement('form');
+            const token = document.createElement('input');
+            const method = document.createElement('input');
+            const button = document.createElement('button');
+            form.action = action;
+            form.method = 'POST';
+            form.onsubmit = () => window.confirm('Are you sure you want to delete this student?');
+            token.type = 'hidden';
+            token.name = '_token';
+            token.value = document.querySelector('meta[name="csrf-token"]').content;
+            method.type = 'hidden';
+            method.name = '_method';
+            method.value = 'DELETE';
+            button.className = 'text-button text-button--danger';
+            button.type = 'submit';
+            button.textContent = 'Delete';
+            form.append(token, method, button);
+            return form;
         }
 
         function updateStudentPagination(currentPage, lastPage) {
