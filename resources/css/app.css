@@ -10,16 +10,16 @@
 
 :root {
     color-scheme: light;
-    --color-ink: #17323a;
-    --color-muted: #6a7c7d;
-    --color-paper: #f5f7f3;
+    --color-ink: #1b2b4d;
+    --color-muted: #6b7890;
+    --color-paper: #f6f7fb;
     --color-surface: #ffffff;
-    --color-line: #e2e9e4;
-    --color-teal: #167a74;
-    --color-teal-dark: #105e5a;
-    --color-gold: #e5b65c;
+    --color-line: #e2e7f0;
+    --color-blue: #263f94;
+    --color-blue-dark: #1c3176;
+    --color-red: #ed1c2e;
     --color-danger: #ad4b42;
-    --shadow-panel: 0 18px 50px rgb(23 50 58 / 8%);
+    --shadow-panel: 0 18px 50px rgb(27 43 77 / 8%);
 }
 
 * {
@@ -31,7 +31,7 @@ body {
     min-height: 100vh;
     margin: 0;
     background:
-        radial-gradient(ellipse at 92% 8%, rgb(229 182 92 / 11%), transparent 24rem),
+        radial-gradient(ellipse at 92% 8%, rgb(237 28 46 / 7%), transparent 24rem),
         var(--color-paper);
     color: var(--color-ink);
     font-family: var(--font-sans);
@@ -39,12 +39,12 @@ body {
 }
 
 a {
-    color: var(--color-teal-dark);
+    color: var(--color-blue-dark);
     text-decoration: none;
 }
 
 a:hover {
-    color: var(--color-teal);
+    color: var(--color-blue);
 }
 
 button,
@@ -108,16 +108,17 @@ nav {
     color: var(--color-ink);
 }
 
-.brand-mark {
-    display: grid;
-    width: 38px;
-    height: 38px;
-    place-items: center;
-    border-radius: 12px;
-    background: var(--color-ink);
-    color: #fff;
-    font-family: Georgia, serif;
-    font-size: 20px;
+.brand-logo {
+    display: block;
+    width: 54px;
+    height: 54px;
+    flex-shrink: 0;
+    object-fit: contain;
+}
+
+.brand-copy,
+.brand-name {
+    display: block;
 }
 
 .brand-subtitle {
@@ -125,8 +126,7 @@ nav {
     color: var(--color-muted);
     font-size: 10px;
     font-weight: 500;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
+    letter-spacing: 0.07em;
 }
 
 .nav-links {
@@ -146,8 +146,8 @@ nav {
 
 .nav-link:hover,
 .nav-link.is-active {
-    background: #eaf3f0;
-    color: var(--color-teal-dark);
+    background: #edf1fb;
+    color: var(--color-blue-dark);
 }
 
 .nav-user {
@@ -180,7 +180,7 @@ nav {
 
 .eyebrow {
     margin: 0 0 8px;
-    color: var(--color-teal);
+    color: var(--color-red);
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.16em;
@@ -252,8 +252,8 @@ h1 {
 .form-field input:focus,
 .form-field textarea:focus,
 .form-field select:focus {
-    border-color: var(--color-teal);
-    box-shadow: 0 0 0 3px rgb(22 122 116 / 12%);
+    border-color: var(--color-blue);
+    box-shadow: 0 0 0 3px rgb(38 63 148 / 12%);
 }
 
 .form-grid > button[type='submit'] {
@@ -269,7 +269,7 @@ h1 {
 .checkbox-field input {
     width: 17px;
     height: 17px;
-    accent-color: var(--color-teal);
+    accent-color: var(--color-blue);
 }
 
 .form-actions {
@@ -363,8 +363,8 @@ h1 {
 }
 
 .search-field input:focus {
-    border-color: var(--color-teal);
-    box-shadow: 0 0 0 3px rgb(22 122 116 / 12%);
+    border-color: var(--color-blue);
+    box-shadow: 0 0 0 3px rgb(38 63 148 / 12%);
 }
 
 .table-wrap {
@@ -470,7 +470,7 @@ h1 {
     padding: 0;
     border: 0;
     background: transparent;
-    color: var(--color-teal-dark);
+    color: var(--color-blue-dark);
     font-size: 12px;
     font-weight: 700;
 }
@@ -503,12 +503,12 @@ h1 {
 }
 
 .button--primary {
-    background: var(--color-teal);
+    background: var(--color-blue);
     color: #fff;
 }
 
 .button--primary:hover {
-    background: var(--color-teal-dark);
+    background: var(--color-blue-dark);
     color: #fff;
 }
 
@@ -519,8 +519,8 @@ h1 {
 }
 
 .button--secondary:hover:not(:disabled) {
-    border-color: #b7d5cb;
-    background: #f4faf7;
+    border-color: #bbc7ea;
+    background: #f6f8fd;
 }
 
 .pagination {
@@ -561,8 +561,8 @@ h1 {
 }
 
 .request-status[role='status'] {
-    background: #eaf3f0;
-    color: var(--color-teal-dark);
+    background: #edf1fb;
+    color: var(--color-blue-dark);
 }
 
 .notice--success {
@@ -662,6 +662,39 @@ h1 {
 
     .site-footer {
         width: min(100% - 28px, 1160px);
+    }
+}
+
+@media (max-width: 420px) {
+    .nav-inner {
+        width: calc(100% - 20px);
+        gap: 8px;
+    }
+
+    .brand {
+        gap: 6px;
+        font-size: 12px;
+    }
+
+    .brand-logo {
+        width: 42px;
+        height: 42px;
+    }
+
+    .brand-subtitle {
+        font-size: 8px;
+        letter-spacing: 0;
+    }
+
+    .nav-links {
+        flex-shrink: 0;
+        gap: 0;
+    }
+
+    .nav-link,
+    .nav-logout {
+        padding: 6px 5px;
+        font-size: 11px;
     }
 }
 

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Northstar Institute')</title>
+    <title>@yield('title', 'Biratnagar International College')</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body>
@@ -18,8 +18,8 @@
             @yield('content')
         </main>
         <footer class="site-footer">
-            <span>Northstar Institute</span>
-            <span>Learning with direction.</span>
+            <span>Biratnagar International College</span>
+            <span>Learning for a brighter future.</span>
         </footer>
     </div>
     @yield('scripts')

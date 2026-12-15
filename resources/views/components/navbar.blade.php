@@ -1,8 +1,11 @@
 <nav>
     <div class="nav-inner">
         <a class="brand" href="{{ route(auth()->check() ? 'courses.index' : 'login') }}">
-            <span class="brand-mark" aria-hidden="true">N</span>
-            <span>Northstar<span class="brand-subtitle">Institute</span></span>
+            <img class="brand-logo" src="{{ asset('images/bic-logo.png') }}" alt="">
+            <span class="brand-copy">
+                <span class="brand-name">Biratnagar</span>
+                <span class="brand-subtitle">International College</span>
+            </span>
         </a>
 
         <div class="nav-links">
