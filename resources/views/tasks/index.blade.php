@@ -4,7 +4,7 @@
         title="All Tasks"
         description="Manage and track your tasks">
         <a href="{{ route('tasks.create') }}"
-            class="btn btn-primary">
+            class="inline-flex cursor-pointer items-center justify-center rounded-md bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700">
             + Create Task
         </a>
     </x-page-header>
@@ -15,18 +15,18 @@
     </x-alert>
     @endif
 
-    <div class="card">
+    <div class="overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm">
 
-        <div class="table-wrapper">
+        <div class="overflow-x-auto">
 
-            <table>
+            <table class="w-full min-w-[600px] border-collapse">
 
                 <thead>
                     <tr>
-                        <th>Task</th>
-                        <th>Status</th>
-                        <th>Due Date</th>
-                        <th>Actions</th>
+                        <th class="border-b border-gray-200 bg-gray-50 px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">Task</th>
+                        <th class="border-b border-gray-200 bg-gray-50 px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">Status</th>
+                        <th class="border-b border-gray-200 bg-gray-50 px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">Due Date</th>
+                        <th class="border-b border-gray-200 bg-gray-50 px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">Actions</th>
                     </tr>
                 </thead>
 
@@ -34,32 +34,32 @@
 
                     @forelse($tasks as $task)
 
-                    <tr>
-                        <td>
-                            <strong>{{ $task->title }}</strong>
+                    <tr class="hover:bg-gray-50">
+                        <td class="border-b border-gray-100 px-4 py-4 text-sm">
+                            <strong class="whitespace-nowrap text-gray-900">{{ $task->title }}</strong>
                         </td>
 
-                        <td>
-                            <span class="badge badge-{{ $task->status }}">
+                        <td class="border-b border-gray-100 px-4 py-4 text-sm">
+                            <span class="inline-flex rounded-full px-2.5 py-1 text-xs font-semibold {{ $task->status === 'completed' ? 'bg-green-100 text-green-700' : ($task->status === 'in_progress' ? 'bg-blue-100 text-blue-700' : 'bg-amber-100 text-amber-700') }}">
                                 {{ ucfirst(str_replace('_', ' ', $task->status)) }}
                             </span>
                         </td>
 
-                        <td>
+                        <td class="whitespace-nowrap border-b border-gray-100 px-4 py-4 text-sm text-gray-600">
                             {{ $task->due_date?->format('M d, Y') ?? 'Not set' }}
                         </td>
 
-                        <td>
-                            <div class="actions">
+                        <td class="border-b border-gray-100 px-4 py-4 text-sm">
+                            <div class="flex flex-wrap gap-2 whitespace-nowrap">
 
                                 <a href="{{ route('tasks.show', $task) }}"
-                                    class="btn btn-outline">
+                                    class="inline-flex cursor-pointer items-center rounded-md border border-gray-300 bg-white px-3 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-50">
                                     View
                                 </a>
 
                                 @can('manage-task', $task)
                                     <a href="{{ route('tasks.edit', $task) }}"
-                                        class="btn btn-secondary">
+                                        class="inline-flex cursor-pointer items-center rounded-md border border-gray-300 bg-white px-3 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-50">
                                         Edit
                                     </a>
 
@@ -70,7 +70,7 @@
                                         @csrf
                                         @method('DELETE')
 
-                                        <button class="btn btn-danger">
+                                        <button                                         class="inline-flex cursor-pointer items-center rounded-md bg-red-600 px-3 py-2 text-sm font-semibold text-white hover:bg-red-700">
                                             Delete
                                         </button>
 
@@ -84,10 +84,10 @@
                     @empty
 
                     <tr>
-                        <td colspan="4">
-                            <div class="empty-state">
-                                <h3>No tasks found</h3>
-                                <p>Create your first task to get started.</p>
+                        <td colspan="4" class="px-4 py-10 text-center">
+                            <div class="text-gray-500">
+                                <h3 class="text-base font-semibold text-gray-900">No tasks found</h3>
+                                <p class="mt-1 text-sm">Create your first task to get started.</p>
                             </div>
                         </td>
                     </tr>
